@@ -5,10 +5,13 @@ import { Ionicons } from "@expo/vector-icons";
 
 import { ProductCardProps } from "@/constants/types";
 import { COLORS } from "@/constants";
+import { useWishlist } from "@/context/WishlistContext";
 
 const ProductCard = ({ product }: ProductCardProps) => {
   const { _id, images, isFeatured, name, price } = product;
-  const isLiked = false;
+  const { isInWishlist, loading, toggleWishlist, wishlist } = useWishlist();
+
+  const isLiked = isInWishlist(_id);
 
   return (
     <Link href={`/product/${_id}`} asChild>
@@ -21,7 +24,13 @@ const ProductCard = ({ product }: ProductCardProps) => {
           />
 
           {/* Favorite Icon */}
-          <TouchableOpacity className="absolute z-10 p-2 bg-white rounded-full shadow-sm top-2 right-2">
+          <TouchableOpacity
+            className="absolute z-10 p-2 bg-white rounded-full shadow-sm top-2 right-2"
+            onPress={(e) => {
+              e.stopPropagation();
+              toggleWishlist(product);
+            }}
+          >
             <Ionicons
               name={isLiked ? "heart" : "heart-outline"}
               size={20}
