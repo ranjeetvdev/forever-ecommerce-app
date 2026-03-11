@@ -41,7 +41,7 @@ const Header = ({
         ) : (
           title && (
             <Text className="flex-1 mr-8 text-xl font-bold text-center text-primary">
-              Logo
+              {title}
             </Text>
           )
         )}
